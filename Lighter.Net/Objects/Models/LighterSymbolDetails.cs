@@ -486,5 +486,10 @@ public record LighterSymbolSpotDetails
     /// </summary>
     [JsonPropertyName("settlement_price")]
     public decimal? SettlementPrice { get; set; }
+    /// <summary>
+    /// ["<c>market_deployer</c>"] Deployer
+    /// </summary>
+    [JsonPropertyName("market_deployer")]
+    public string MarketDeployer { get; set; } = string.Empty;
 }
 
