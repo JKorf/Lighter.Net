@@ -231,5 +231,16 @@ public record LighterTrade
     /// </summary>
     [JsonPropertyName("market_kind")]
     public string MarketKind { get; set; } = string.Empty;
+
+    /// <summary>
+    /// ["<c>maker_allocated_margin_usdc_before</c>"] Maker allocated margin USDC before
+    /// </summary>
+    [JsonPropertyName("maker_allocated_margin_usdc_before")]
+    public decimal? MakerAllocatedUsdcBefore { get; set; }
+    /// <summary>
+    /// ["<c>maker_allocated_margin_usdc_after</c>"] Maker allocated margin USDC after
+    /// </summary>
+    [JsonPropertyName("maker_allocated_margin_usdc_after")]
+    public decimal? MakerAllocatedUsdcAfter { get; set; }
 }
 
