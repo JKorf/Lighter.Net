@@ -17,7 +17,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to public trade updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#trade" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#trade" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: trade)
         /// </para>
@@ -33,7 +33,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to order book updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#order-book" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#order-book" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: order_book)
         /// </para>
@@ -49,7 +49,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to book ticker updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#best-bid-and-offer-bbo" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#best-bid-and-offer-bbo" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: ticker)
         /// </para>
@@ -65,7 +65,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to ticker updates for all futures symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#market-stats" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#market-stats" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: market_stats)
         /// </para>
@@ -80,7 +80,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to ticker updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#market-stats" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#market-stats" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: market_stats)
         /// </para>
@@ -96,7 +96,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to ticker updates for all spot symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#spot-market-stats" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#spot-market-stats" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: spot_market_stats)
         /// </para>
@@ -111,7 +111,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to spot ticker updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#spot-market-stats" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#spot-market-stats" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: spot_market_stats)
         /// </para>
@@ -127,7 +127,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to kline/candle updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#candlesticks" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#candlesticks" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: candle)
         /// </para>
@@ -144,7 +144,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to mark price kline/candle updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#mark-price-candlesticks" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#mark-price-candlesticks" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: mark_price_candle)
         /// </para>

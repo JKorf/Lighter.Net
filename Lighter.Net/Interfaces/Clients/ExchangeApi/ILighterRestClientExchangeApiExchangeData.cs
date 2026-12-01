@@ -16,7 +16,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get platform status
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/status" /><br />
+        /// <a href="https://docs.lighter.xyz/api/system/status" /><br />
         /// Endpoint:<br />
         /// GET api/v1/status<br />
         /// </para>
@@ -29,7 +29,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get system configuration
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/systemconfig" /><br />
+        /// <a href="https://docs.lighter.xyz/api/system/systemconfig" /><br />
         /// Endpoint:<br />
         /// GET api/v1/systemConfig<br />
         /// </para>
@@ -41,7 +41,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get supported symbols
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/orderbooks" /><br />
+        /// <a href="https://docs.lighter.xyz/api/orders/orderbooks" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/orderBooks<br />
         /// </para>
@@ -58,7 +58,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get info on tokens
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/tokenlist-1" /><br />
+        /// <a href="https://docs.lighter.xyz/api/info/tokenlist" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/tokenlist<br />
         /// </para>
@@ -71,7 +71,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get layer 1 basic info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/layer1basicinfo" /><br />
+        /// <a href="https://docs.lighter.xyz/api/system/layer1basicinfo" /><br />
         /// Endpoint:<br />
         /// GET api/v1/layer1BasicInfo<br />
         /// </para>
@@ -83,7 +83,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get asset details
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/assetdetails" /><br />
+        /// <a href="https://docs.lighter.xyz/api/info/assetdetails" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/assetDetails<br />
         /// </para>
@@ -96,7 +96,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get order book snapshot
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/orderbookorders" /><br />
+        /// <a href="https://docs.lighter.xyz/api/orders/orderbookorders" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/orderBookOrders<br />
         /// </para>
@@ -113,7 +113,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get recent trades
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/recenttrades" /><br />
+        /// <a href="https://docs.lighter.xyz/api/orders/recenttrades" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/recentTrades<br />
         /// </para>
@@ -130,7 +130,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get symbols details and ticker data
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/orderbookdetails" /><br />
+        /// <a href="https://docs.lighter.xyz/api/orders/orderbookdetails" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/orderBookDetails<br />
         /// </para>
@@ -147,7 +147,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get exchange statistics
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/exchangestats" /><br />
+        /// <a href="https://docs.lighter.xyz/api/info/exchangestats" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/exchangeStats<br />
         /// </para>
@@ -159,7 +159,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get announcements
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/announcement-1" /><br />
+        /// <a href="https://docs.lighter.xyz/api/announcements/announcement" /><br />
         /// Endpoint:<br />
         /// GET api/v1/announcement<br />
         /// </para>
@@ -171,7 +171,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get kline/candlestick data
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/candles" /><br />
+        /// <a href="https://docs.lighter.xyz/api/candlesticks/candles" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/candles<br />
         /// </para>
@@ -194,7 +194,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get mark price kline/candlestick data
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/markpricecandles" /><br />
+        /// <a href="https://docs.lighter.xyz/api/candlesticks/markpricecandles" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/markPriceCandles<br />
         /// </para>
@@ -217,7 +217,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get funding rate history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/fundings" /><br />
+        /// <a href="https://docs.lighter.xyz/api/funding/fundings" /><br />
         /// Endpoint:<br />
         /// GET api/v1/fundings<br />
         /// </para>
@@ -240,7 +240,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get current funding rates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/funding-rates" /><br />
+        /// <a href="https://docs.lighter.xyz/api/funding/funding-rates" /><br />
         /// Endpoint:<br />
         /// GET api/v1/funding-rates<br />
         /// </para>

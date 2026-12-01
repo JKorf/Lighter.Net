@@ -18,7 +18,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to user order updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#account-all-orders" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#account-all-orders" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: account_all_orders)
         /// </para>
@@ -34,7 +34,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to user trade updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#account-all-trades" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#account-all-trades" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: account_all_trades)
         /// </para>
@@ -50,7 +50,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to position updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#account-all-positions" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#account-all-positions" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: account_all_positions)
         /// </para>
@@ -66,7 +66,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Place a new order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#send-tx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#send-tx" /><br />
         /// Endpoint:<br />
         /// WS /stream<br />
         /// </para>
@@ -105,7 +105,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Place multiple orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#send-batch-tx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#send-batch-tx" /><br />
         /// Endpoint:<br />
         /// WS /streamBatch<br />
         /// </para>
@@ -126,7 +126,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Edit an order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#send-tx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#send-tx" /><br />
         /// Endpoint:<br />
         /// WS /stream<br />
         /// </para>
@@ -157,7 +157,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Cancel order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#send-tx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#send-tx" /><br />
         /// Endpoint:<br />
         /// WS /stream<br />
         /// </para>
@@ -176,7 +176,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Cancel all orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#send-tx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#send-tx" /><br />
         /// Endpoint:<br />
         /// WS /stream<br />
         /// </para>

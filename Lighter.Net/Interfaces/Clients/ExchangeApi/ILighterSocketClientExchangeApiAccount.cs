@@ -17,7 +17,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to account updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#account-all" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#account-all" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: account_all)
         /// </para>
@@ -33,7 +33,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to user stats
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#account-stats" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#account-stats" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: user_stats)
         /// </para>
@@ -49,7 +49,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Subscribe to user balance updates
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#account-all-assets" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#account-all-assets" /><br />
         /// Endpoint:<br />
         /// WS /stream (channel: account_all_assets)
         /// </para>
@@ -65,7 +65,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Set leverage for a specific symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#send-tx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#send-tx" /><br />
         /// Endpoint:<br />
         /// WS /stream<br />
         /// </para>
@@ -86,7 +86,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Update margin for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/docs/websocket-reference#send-tx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/websocket#send-tx" /><br />
         /// Endpoint:<br />
         /// WS /stream<br />
         /// </para>

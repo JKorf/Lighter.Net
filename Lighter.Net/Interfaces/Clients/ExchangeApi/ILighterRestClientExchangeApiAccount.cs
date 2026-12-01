@@ -22,7 +22,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get the next nonce
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/nextnonce" /><br />
+        /// <a href="https://docs.lighter.xyz/api/api-keys/nextnonce" /><br />
         /// Endpoint:<br />
         /// GET api/v1/nextNonce<br />
         /// </para>
@@ -39,7 +39,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get account by L1 address
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/accountsbyl1address" /><br />
+        /// <a href="https://docs.lighter.xyz/api/account/accountsbyl1address" /><br />
         /// Endpoint:<br />
         /// GET api/v1/accountsByL1Address<br />
         /// </para>
@@ -56,7 +56,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get account details
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/account-1" /><br />
+        /// <a href="https://docs.lighter.xyz/api/account/account" /><br />
         /// Endpoint:<br />
         /// GET api/v1/account<br />
         /// </para>
@@ -77,7 +77,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get account limits
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/accountlimits" /><br />
+        /// <a href="https://docs.lighter.xyz/api/account/accountlimits" /><br />
         /// Endpoint:<br />
         /// GET api/v1/accountLimits<br />
         /// </para>
@@ -90,7 +90,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get account metadata
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/accountmetadata" /><br />
+        /// <a href="https://docs.lighter.xyz/api/account/accountmetadata" /><br />
         /// Endpoint:<br />
         /// GET api/v1/accountMetadata<br />
         /// </para>
@@ -109,7 +109,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get profit and loss info
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/pnl" /><br />
+        /// <a href="https://docs.lighter.xyz/api/account/pnl" /><br />
         /// Endpoint:<br />
         /// GET api/v1/pnl<br />
         /// </para>
@@ -136,7 +136,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Set account tier
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/changeaccounttier" /><br />
+        /// <a href="https://docs.lighter.xyz/api/account/changeaccounttier" /><br />
         /// Endpoint:<br />
         /// POST api/v1/changeAccountTier<br />
         /// </para>
@@ -153,7 +153,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get account liquidation history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/liquidations" /><br />
+        /// <a href="https://docs.lighter.xyz/api/account/liquidations" /><br />
         /// Endpoint:<br />
         /// GET api/v1/liquidations<br />
         /// </para>
@@ -174,7 +174,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get position funding history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/positionfunding" /><br />
+        /// <a href="https://docs.lighter.xyz/api/account/positionfunding" /><br />
         /// Endpoint:<br />
         /// GET api/v1/positionFunding<br />
         /// </para>
@@ -201,7 +201,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get deposit history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/deposit_history" /><br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/deposit_history" /><br />
         /// Endpoint:<br />
         /// GET api/v1/deposit/history<br />
         /// </para>
@@ -222,7 +222,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get transfer history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/transfer_history" /><br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/transfer_history" /><br />
         /// Endpoint:<br />
         /// GET api/v1/transfer/history<br />
         /// </para>
@@ -241,7 +241,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get withdrawal history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/withdraw_history" /><br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/withdraw_history" /><br />
         /// Endpoint:<br />
         /// GET api/v1/withdraw/history<br />
         /// </para>
@@ -260,7 +260,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get API keys
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/apikeys" /><br />
+        /// <a href="https://docs.lighter.xyz/api/api-keys/apikeys" /><br />
         /// Endpoint:<br />
         /// GET api/v1/apikeys<br />
         /// </para>
@@ -277,7 +277,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Approve integrator
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/sendtx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/sendtx" /><br />
         /// Endpoint:<br />
         /// GET api/v1/sendTx<br />
         /// </para>
@@ -300,7 +300,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Set leverage for a specific symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/sendtx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/sendtx" /><br />
         /// Endpoint:<br />
         /// GET api/v1/sendTx<br />
         /// </para>
@@ -321,7 +321,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Update margin for a symbol
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/sendtx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/sendtx" /><br />
         /// Endpoint:<br />
         /// GET api/v1/sendTx<br />
         /// </para>

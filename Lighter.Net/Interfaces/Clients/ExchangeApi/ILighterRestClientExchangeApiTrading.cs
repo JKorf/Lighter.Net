@@ -17,7 +17,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Place a new order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/sendtx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/sendtx" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/sendTx<br />
         /// </para>
@@ -56,7 +56,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Place multiple orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/sendtxbatch" /><br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/sendtxbatch" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/sendTxBatch<br />
         /// </para>
@@ -77,7 +77,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Edit an order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/sendtx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/sendtx" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/sendTx<br />
         /// </para>
@@ -108,7 +108,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Cancel order
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/sendtx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/sendtx" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/sendTx<br />
         /// </para>
@@ -127,7 +127,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Cancel all orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/sendtx" /><br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/sendtx" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/sendTx<br />
         /// </para>
@@ -146,7 +146,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get open orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/accountactiveorders" /><br />
+        /// <a href="https://docs.lighter.xyz/api/orders/accountactiveorders" /><br />
         /// Endpoint:<br />
         /// GET /api/v1/accountActiveOrders<br />
         /// </para>
@@ -165,7 +165,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get inactive orders
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/accountinactiveorders" /><br />
+        /// <a href="https://docs.lighter.xyz/api/orders/accountinactiveorders" /><br />
         /// Endpoint:<br />
         /// GET api/v1/accountInactiveOrders<br />
         /// </para>
@@ -192,7 +192,7 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
         /// Get user trade history
         /// <para>
         /// Docs:<br />
-        /// <a href="https://apidocs.lighter.xyz/reference/trades" /><br />
+        /// <a href="https://docs.lighter.xyz/api/orders/trades" /><br />
         /// Endpoint:<br />
         /// GET api/v1/trades<br />
         /// </para>
