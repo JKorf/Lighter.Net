@@ -266,6 +266,11 @@ public record LighterSymbolPerpDetails
     /// </summary>
     [JsonPropertyName("open_interest_usd")]
     public decimal? OpenInterestUsd { get; set; }
+    /// <summary>
+    /// ["<c>market_deployer</c>"] Deployer
+    /// </summary>
+    [JsonPropertyName("market_deployer")]
+    public string MarketDeployer { get; set; } = string.Empty;
 }
 
 /// <summary>

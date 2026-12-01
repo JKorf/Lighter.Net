@@ -137,5 +137,15 @@ public record LighterSymbol
     /// </summary>
     [JsonPropertyName("is_frozen")]
     public bool IsFrozen { get; set; }
+    /// <summary>
+    /// ["<c>open_interest_limit</c>"] Open interest limit
+    /// </summary>
+    [JsonPropertyName("open_interest_limit")]
+    public decimal? OpenInterestLimit { get; set; }
+    /// <summary>
+    /// ["<c>open_interest_usd</c>"] Open interest in USD
+    /// </summary>
+    [JsonPropertyName("open_interest_usd")]
+    public decimal? OpenInterestUsd { get; set; }
 }
 

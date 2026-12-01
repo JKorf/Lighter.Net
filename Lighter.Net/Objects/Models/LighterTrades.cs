@@ -42,6 +42,11 @@ public record LighterTrade
     [JsonPropertyName("market_id")]
     public int MarketId { get; set; }
     /// <summary>
+    /// ["<c>market_symbol</c>"] Market symbol
+    /// </summary>
+    [JsonPropertyName("market_symbol")]
+    public string MarketSymbol { get; set; } = string.Empty;
+    /// <summary>
     /// ["<c>size</c>"] Quantity
     /// </summary>
     [JsonPropertyName("size")]
