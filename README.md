@@ -300,6 +300,18 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 1.11.0 - 01 Dec 2026
+    * Added Test environment support
+    * Added Trading.PlaceGroupdOrdersAsync endpoint
+    * Added MarketType deserialization values
+    * Added OpenInterestUsd, OpenInterestLimit, MarketDeployer to LighterSymbolPerpDetails model
+    * Added OpenInterestUsd, OpenInterestLimit, MarketDeployer to LighterSymbol model
+    * Added MarketSymbol, MakerAllocatedUsdcBefore, MakerAllocatedUsdcAfter to LighterTrade model
+    * Added MarketDeployer to LighterSymbolSpotDetails model
+    * Fixed order placement for certain order types
+    * Updated XML docs references
+    * Fixed Shared API GetFuturesSymbolsAsync throwing error because of duplicate symbols
+
 * Version 1.10.0 - 27 Nov 2026
     * Updated CryptoExchange.Net to v13.4.0
     * Fixed Shared API GetFuturesSymbolsAsync calling GetSpotSymbolsOptions validation
