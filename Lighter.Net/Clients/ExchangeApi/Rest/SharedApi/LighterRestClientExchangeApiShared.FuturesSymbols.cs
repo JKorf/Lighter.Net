@@ -47,9 +47,14 @@ namespace Lighter.Net.Clients.ExchangeApi
 
             // Register both LIT/USDC and LIT as symbol names
             var symbolRegistrations = resultData
-                .Concat(resultSymbols.Data.Select(x => new SharedFuturesSymbol(TradingMode.PerpetualLinear, x.Symbol, "USDC", x.Symbol, true))).ToArray();
+                .Concat(resultSymbols.Data.Select(x => new SharedFuturesSymbol(TradingMode.PerpetualLinear, x.Symbol, "USDC", x.Symbol, true)))
+                .ToList();
 
-            ExchangeSymbolCache.UpdateSymbolInfo(_topicFuturesId, _api.EnvironmentName, null, symbolRegistrations);
+            var x = symbolRegistrations.GroupBy(x => x.Name);
+            foreach (var y in x.Where(x => x.Count() > 1))
+                symbolRegistrations.Remove(y.OrderBy(x => x.Trading).First());
+
+            ExchangeSymbolCache.UpdateSymbolInfo(_topicFuturesId, _api.EnvironmentName, null, symbolRegistrations.ToArray());
             return HttpResult.Ok(resultSymbols, SharedUtils.ApplySymbolFilter(resultData, request));
         }
 
