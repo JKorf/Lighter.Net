@@ -77,6 +77,7 @@ var lastPrice = tickerResult.Data.SpotSymbols[0].LastPrice;
 *Placing orders:*
 ```csharp
 var restClient = new LighterRestClient(opts => {
+    // The API secret should be Shnorr key, not an ECDSA key. Make sure to disable ECDSA when creating the API key via the web UI
     opts.ApiCredentials = new LighterCredentials(EthKey.FromPrivateKey("KEY"), 123, 5, "APISECRET");
 });
 
