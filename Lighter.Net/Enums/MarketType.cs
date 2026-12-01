@@ -13,12 +13,12 @@ public enum MarketType
     /// <summary>
     /// ["<c>spot</c>"] Spot
     /// </summary>
-    [Map("spot")]
+    [Map("spot", "SPOT")]
     Spot,
     /// <summary>
     /// ["<c>perp</c>"] Perps
     /// </summary>
-    [Map("perp")]
+    [Map("perp", "PERPS")]
     Perps,
     /// <summary>
     /// ["<c>all</c>"] All
