@@ -31,7 +31,8 @@ namespace Lighter.Net
                 return;
             }
 
-            var token = LighterUtils.GetAuthToken(((LighterRestClientExchangeApi)apiClient).ClientOptions.LibraryPath, apiClient.BaseAddress, ApiCredentials);
+            var options = ((LighterRestClientExchangeApi)apiClient).ClientOptions;
+            var token = LighterUtils.GetAuthToken(options.LibraryPath, apiClient.BaseAddress, ApiCredentials, options.Environment.L2ChainId);
             requestConfig.QueryParameters["auth"] = token;
         }
 

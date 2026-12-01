@@ -14,6 +14,7 @@ using CryptoExchange.Net.Objects.Errors;
 using CryptoExchange.Net.Converters.MessageParsing.DynamicConverters;
 using Lighter.Net.Clients.MessageHandlers;
 using Lighter.Net.Objects.Models;
+using Lighter.Net.Utils;
 
 namespace Lighter.Net.Clients.ExchangeApi
 {
@@ -59,6 +60,9 @@ namespace Lighter.Net.Clients.ExchangeApi
             _sharedApi = new LighterRestClientExchangeSharedApi(this);
         }
         #endregion
+
+        internal LighterSigner GetSigner()
+            => LighterUtils.GetSigner(ClientOptions.LibraryPath, BaseAddress, ApiCredentials!, ClientOptions.Environment.L2ChainId);
 
         /// <inheritdoc />
         protected override IMessageSerializer CreateSerializer() => new SystemTextJsonMessageSerializer(LighterExchange._serializerContext);

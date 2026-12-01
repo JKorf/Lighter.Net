@@ -4,6 +4,7 @@ using CryptoExchange.Net.Sockets.Default;
 using CryptoExchange.Net.Sockets.Default.Routing;
 using Lighter.Net.Clients.ExchangeApi;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using System;
 
 namespace Lighter.Net.Objects.Sockets.Subscriptions
@@ -44,7 +45,7 @@ namespace Lighter.Net.Objects.Sockets.Subscriptions
             {
                 Type = "subscribe",
                 Channel = $"{_channel}{_suffix}",
-                Auth = _auth ? LighterUtils.GetAuthToken(_client.ClientOptions.LibraryPath, _client.BaseAddress, _client.ApiCredentials!) : null
+                Auth = _auth ? LighterUtils.GetAuthToken(_client.ClientOptions.LibraryPath, _client.BaseAddress, _client.ApiCredentials!, _client.ClientOptions.Environment.L2ChainId) : null
             }, false, 1);
         }
 

@@ -4,6 +4,7 @@ using CryptoExchange.Net.Objects;
 using Lighter.Net.Enums;
 using Lighter.Net.Interfaces.Clients.ExchangeApi;
 using Lighter.Net.Objects.Models;
+using Lighter.Net.Utils;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
@@ -99,7 +100,7 @@ namespace Lighter.Net.Clients.ExchangeApi
                 integratorFeePercentage = (int)(_baseClient.ClientOptions.IntegratorFeePercentage.Value * 10000);
             }
 
-            var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!).SignCreateOrder(
+            var signedTx = _baseClient.GetSigner().SignCreateOrder(
                 symbolInfo.Data.MarketId,
                 actClientIndex,
                 actQuantity,
@@ -175,7 +176,7 @@ namespace Lighter.Net.Clients.ExchangeApi
                     integratorFeePercentage = (int)(_baseClient.ClientOptions.IntegratorFeePercentage.Value * 10000);
                 }
 
-                var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!).SignCreateOrder(
+                var signedTx = _baseClient.GetSigner().SignCreateOrder(
                     symbolInfo.Data.MarketId,
                     actClientIndex,
                     actQuantity,
@@ -272,8 +273,7 @@ namespace Lighter.Net.Clients.ExchangeApi
                     TriggerPrice = actTriggerPrice
                 };
             }).ToArray();
-            var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!)
-                .SignCreateGroupedOrders(
+            var signedTx = _baseClient.GetSigner().SignCreateGroupedOrders(
                     (byte)grouping, 
                     ordersReq,
                     integratorFeeAccountIndex, 
@@ -341,7 +341,7 @@ namespace Lighter.Net.Clients.ExchangeApi
                 integratorFeePercentage = (int)(_baseClient.ClientOptions.IntegratorFeePercentage.Value * 10000);
             }
 
-            var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!).SignModifyOrder(
+            var signedTx = _baseClient.GetSigner().SignModifyOrder(
                 symbolInfo.Data.MarketId,
                 orderIndex,
                 actQuantity,
@@ -392,7 +392,7 @@ namespace Lighter.Net.Clients.ExchangeApi
                 nonce = nonceResult.Data;
             }
 
-            var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!).SignCancelOrder(
+            var signedTx = _baseClient.GetSigner().SignCancelOrder(
                 symbolInfo.Data.MarketId,
                 orderIndex,                
                 0x1,
@@ -440,7 +440,7 @@ namespace Lighter.Net.Clients.ExchangeApi
                 marketIndex = symbolInfo.Data.MarketId;
             }
 
-            var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!).SignCancelAllOrders(
+            var signedTx = _baseClient.GetSigner().SignCancelAllOrders(
                 (int)timeInForce,
                 0,
                 marketIndex,

@@ -48,7 +48,7 @@ namespace Lighter.Net.Clients.ExchangeApi
         /// <inheritdoc />
         public CallResult<(string PublicKey, string PrivateKey)> GenerateApiKey()
         {
-            var (secret, apiKey) = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!).GenerateAPIKey();
+            var (secret, apiKey) = _baseClient.GetSigner().GenerateAPIKey();
             return CallResult.Ok((apiKey, secret));
         }
 
@@ -345,8 +345,7 @@ namespace Lighter.Net.Clients.ExchangeApi
                 nonce = nonceResult.Data;
             }
 
-            var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!)
-                .SignApproveIntegrator(
+            var signedTx = _baseClient.GetSigner().SignApproveIntegrator(
                     integratorAccountIndex,
                     integratorTakerFee,
                     integratorMakerFee,
@@ -399,7 +398,7 @@ namespace Lighter.Net.Clients.ExchangeApi
                 nonce = nonceResult.Data;
             }
 
-            var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!).SignUpdateMargin(
+            var signedTx = _baseClient.GetSigner().SignUpdateMargin(
                 symbolInfo.Data.MarketId,
                 (int)(usdcAmount * LighterUtils.UsdcMultiplier),
                 addOrRemove ? 1: 0,
@@ -443,7 +442,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             }
 
             var imf = (int)(10_000 / leverage);
-            var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!).SignUpdateLeverage(
+            var signedTx = _baseClient.GetSigner().SignUpdateLeverage(
                 symbolInfo.Data.MarketId,
                 imf,
                 (int)marginMode,

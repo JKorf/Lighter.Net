@@ -24,7 +24,7 @@ namespace Lighter.Net.UnitTests
             var client = new LighterSocketClient(Options.Create(new LighterSocketOptions
             {
                 ApiCredentials = new LighterCredentials(EthKey.FromPublicAddress("0x0000000000000000000000000000000000000000"), 1, 1, "1"),
-                Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress)
+                Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress, 300)
             }), logger);
             var tester = new SocketSubscriptionValidator<LighterSocketClient>(client, "Subscriptions/Exchange", "wss://mainnet.zklighter.elliot.ai/stream");
             await tester.ValidateAsync<LighterSpotTickerUpdate>((client, handler) => client.ExchangeApi.ExchangeData.SubscribeToSpotTickerUpdatesAsync("ETH/USDC", handler), "SpotTicker");
@@ -42,7 +42,7 @@ namespace Lighter.Net.UnitTests
 
             var client = new LighterSocketClient(Options.Create(new LighterSocketOptions
             {
-                Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress),
+                Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress, 300),
                 OutputOriginalData = true
             }), logger);
 

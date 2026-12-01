@@ -22,5 +22,13 @@ namespace Lighter.Net.Objects
             RestClientAddress = "https://mainnet.zklighter.elliot.ai",
             SocketClientAddress = "wss://mainnet.zklighter.elliot.ai"
         };
+        /// <summary>
+        /// The addresses to connect to the Lighter Testnet API
+        /// </summary>
+        public static LighterApiAddresses Test = new LighterApiAddresses
+        {
+            RestClientAddress = "https://api.testnet.lighter.xyz",
+            SocketClientAddress = "wss://api.testnet.lighter.xyz/stream"
+        };
     }
 }

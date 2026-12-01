@@ -22,7 +22,7 @@ namespace Lighter.Net.UnitTests
             {
                 opts.AutoTimestamp = false;
                 opts.ApiCredentials = new LighterCredentials(EthKey.FromPublicAddress("0x0000000000000000000000000000000000000000"), 0, 1, "456");
-                opts.Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress);
+                opts.Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress, 300);
             });
             var tester = new RestRequestValidator<LighterRestClient>(client, "Endpoints/Exchange/Account", "https://mainnet.zklighter.elliot.ai", IsAuthenticated);
             await tester.ValidateAsync(client => client.ExchangeApi.Account.GetAccountsAsync(AccountBy.AccountIndex, "123"), "GetAccounts");
@@ -42,7 +42,7 @@ namespace Lighter.Net.UnitTests
             var client = new LighterRestClient(opts =>
             {
                 opts.AutoTimestamp = false;
-                opts.Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress);
+                opts.Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress, 300);
             });
             var tester = new RestRequestValidator<LighterRestClient>(client, "Endpoints/Exchange/ExchangeData", "https://mainnet.zklighter.elliot.ai", IsAuthenticated);
             await tester.ValidateAsync(client => client.ExchangeApi.ExchangeData.GetSystemConfigAsync(), "GetSystemConfig");
@@ -66,7 +66,7 @@ namespace Lighter.Net.UnitTests
             {
                 opts.AutoTimestamp = false;
                 opts.ApiCredentials = new LighterCredentials(EthKey.FromPublicAddress("0x0000000000000000000000000000000000000000"), 0, 1, "456");
-                opts.Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress);
+                opts.Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress, 300);
             });
             var tester = new RestRequestValidator<LighterRestClient>(client, "Endpoints/Exchange/Trading", "https://mainnet.zklighter.elliot.ai", IsAuthenticated);
             await tester.ValidateAsync(client => client.ExchangeApi.Trading.GetOpenOrdersAsync(), "GetOpenOrders");

@@ -78,7 +78,7 @@ namespace Lighter.Net
             }
         }
 
-        public static LighterSigner GetSigner(string? libPath, string url, LighterCredentials credentials)
+        public static LighterSigner GetSigner(string? libPath, string url, LighterCredentials credentials, int l2ChainId)
         {
             var key = $"{credentials.Credential.AccountIndex}:{credentials.Credential.ApiKeyIndex}";
             if (!_clientDictionary.TryGetValue(key, out LighterSigner? signer))
@@ -87,7 +87,7 @@ namespace Lighter.Net
                 signer.CreateClient(
                     url,
                     credentials.Credential.PrivateApiKey,
-                    304,
+                    l2ChainId,
                     credentials.Credential.ApiKeyIndex,
                     credentials.Credential.AccountIndex
                 );
@@ -97,13 +97,13 @@ namespace Lighter.Net
             return signer;
         }
 
-        public static string GetAuthToken(string? libraryPath, string url, LighterCredentials credentials)
+        public static string GetAuthToken(string? libraryPath, string url, LighterCredentials credentials, int l2ChainId)
         {
             var key = $"{credentials.Credential.AccountIndex}:{credentials.Credential.ApiKeyIndex}";
             if (!_authTokenDictionary.TryGetValue(key, out CachedAuthToken? authToken) || authToken.Expiry <= DateTime.UtcNow)
             {
                 var expireTime = DateTime.UtcNow.AddHours(1);
-                var signClient = GetSigner(libraryPath, url, credentials);
+                var signClient = GetSigner(libraryPath, url, credentials, l2ChainId);
                 var token = signClient.CreateAuthToken(
                     DateTimeConverter.ConvertToSeconds(expireTime).Value,
                     credentials.Credential.ApiKeyIndex,

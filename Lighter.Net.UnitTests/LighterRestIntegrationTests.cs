@@ -51,7 +51,7 @@ namespace Lighter.Net.UnitTests
             {
                 AutoTimestamp = false,
                 OutputOriginalData = true,
-                Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress)
+                Environment = LighterEnvironment.CreateCustom("UnitTest", LighterApiAddresses.Default.RestClientAddress, LighterApiAddresses.Default.SocketClientAddress, 300)
             }));
 
             var result = await client.ExchangeApi.ExchangeData.GetKlinesAsync("TSTTST", (KlineInterval)123);

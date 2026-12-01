@@ -14,6 +14,7 @@ using Lighter.Net.Objects.Models;
 using Lighter.Net.Objects.Options;
 using Lighter.Net.Objects.Sockets;
 using Lighter.Net.Objects.Sockets.Subscriptions;
+using Lighter.Net.Utils;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Net.WebSockets;
@@ -75,6 +76,9 @@ namespace Lighter.Net.Clients.ExchangeApi
                 });
         }
         #endregion
+
+        internal LighterSigner GetSigner()
+            => LighterUtils.GetSigner(ClientOptions.LibraryPath, BaseAddress, ApiCredentials!, ClientOptions.Environment.L2ChainId);
 
         /// <inheritdoc />
         protected override IMessageSerializer CreateSerializer() => new SystemTextJsonMessageSerializer(LighterExchange._serializerContext);

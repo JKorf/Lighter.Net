@@ -18,14 +18,21 @@ namespace Lighter.Net
         /// </summary>
         public string SocketClientAddress { get; }
 
+        /// <summary>
+        /// Layer 2 (signing) chain id
+        /// </summary>
+        public int L2ChainId { get; set; }
+
         internal LighterEnvironment(
             string name,
             string restAddress,
-            string streamAddress) :
+            string streamAddress,
+            int l2ChainId) :
             base(name)
         {
             RestClientAddress = restAddress;
             SocketClientAddress = streamAddress;
+            L2ChainId = l2ChainId;
         }
 
         /// <summary>
@@ -43,6 +50,7 @@ namespace Lighter.Net
          => name switch
          {
              TradeEnvironmentNames.Live => Live,
+             TradeEnvironmentNames.Testnet => Test,
              "" => Live,
              null => Live,
              _ => default
@@ -52,7 +60,7 @@ namespace Lighter.Net
         /// Available environment names
         /// </summary>
         /// <returns></returns>
-        public static string[] All => [Live.Name];
+        public static string[] All => [Live.Name, Test.Name];
 
         /// <summary>
         /// Live environment
@@ -60,19 +68,26 @@ namespace Lighter.Net
         public static LighterEnvironment Live { get; }
             = new LighterEnvironment(TradeEnvironmentNames.Live,
                                      LighterApiAddresses.Default.RestClientAddress,
-                                     LighterApiAddresses.Default.SocketClientAddress);
+                                     LighterApiAddresses.Default.SocketClientAddress,
+                                     304);
+
+        /// <summary>
+        /// Live environment
+        /// </summary>
+        public static LighterEnvironment Test { get; }
+            = new LighterEnvironment(TradeEnvironmentNames.Testnet,
+                                     LighterApiAddresses.Test.RestClientAddress,
+                                     LighterApiAddresses.Test.SocketClientAddress,
+                                     300);
 
         /// <summary>
         /// Create a custom environment
         /// </summary>
-        /// <param name="name"></param>
-        /// <param name="spotRestAddress"></param>
-        /// <param name="spotSocketStreamsAddress"></param>
-        /// <returns></returns>
         public static LighterEnvironment CreateCustom(
                         string name,
                         string spotRestAddress,
-                        string spotSocketStreamsAddress)
-            => new LighterEnvironment(name, spotRestAddress, spotSocketStreamsAddress);
+                        string spotSocketStreamsAddress,
+                        int l2ChainId)
+            => new LighterEnvironment(name, spotRestAddress, spotSocketStreamsAddress, l2ChainId);
     }
 }

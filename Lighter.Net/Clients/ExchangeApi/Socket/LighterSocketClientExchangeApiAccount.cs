@@ -109,7 +109,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             }
 
             var imf = (int)(10_000 / leverage);
-            var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!).SignUpdateLeverage(
+            var signedTx = _baseClient.GetSigner().SignUpdateLeverage(
                 symbolInfo.Data.MarketId,
                 imf,
                 (int)marginMode,
@@ -153,7 +153,7 @@ namespace Lighter.Net.Clients.ExchangeApi
                 nonce = nonceResult.Data;
             }
 
-            var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!).SignUpdateMargin(
+            var signedTx = _baseClient.GetSigner().SignUpdateMargin(
                 symbolInfo.Data.MarketId,
                 (int)(usdcAmount * LighterUtils.UsdcMultiplier),
                 addOrRemove ? 1 : 0,
