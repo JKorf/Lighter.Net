@@ -75,15 +75,15 @@ namespace Lighter.Net.Utils
         [StructLayout(LayoutKind.Sequential)]
         public struct CreateOrderTxReq
         {
-            public byte MarketIndex;
+            public long MarketIndex;
             public long ClientOrderIndex;
             public long BaseAmount;
-            public uint Price;
+            public int Price;
             public byte IsAsk;
             public byte Type;
             public byte TimeInForce;
             public byte ReduceOnly;
-            public uint TriggerPrice;
+            public int TriggerPrice;
             public long OrderExpiry;
         }
 

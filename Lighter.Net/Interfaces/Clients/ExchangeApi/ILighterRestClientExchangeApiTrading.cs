@@ -74,6 +74,29 @@ namespace Lighter.Net.Interfaces.Clients.ExchangeApi
             CancellationToken ct = default);
 
         /// <summary>
+        /// Place grouped orders
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://docs.lighter.xyz/api/transactions/sendtx" /><br />
+        /// Endpoint:<br />
+        /// GET /api/v1/sendTx<br />
+        /// </para>
+        /// </summary>
+        /// <param name="grouping">Order grouping</param>
+        /// <param name="orders">Orders</param>
+        /// <param name="stpMode">Self trade behavior mode</param>
+        /// <param name="stpEquality">Self trade equality mode</param>
+        /// <param name="nonce">The nonce, will be set automatically if not provided.</param>
+        /// <param name="ct">Cancellation token</param>
+        Task<HttpResult<LighterTransactionResult>> PlaceGroupedOrdersAsync(
+            OrderGrouping grouping,
+            IEnumerable<LighterOrderRequest> orders,
+            SelfTradeBehavior? stpMode = null,
+            SelfTradeEquality? stpEquality = null,
+            long? nonce = null,
+            CancellationToken ct = default);
+
+        /// <summary>
         /// Edit an order
         /// <para>
         /// Docs:<br />

@@ -12,6 +12,7 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -29,6 +30,25 @@ namespace Lighter.Net.Clients.ExchangeApi
         {
             _logger = logger;
             _baseClient = baseClient;
+        }
+
+        private long GetExpiry(DateTime? expireTime, TimeInForce timeInForce, OrderType orderType)
+        {
+            if (timeInForce == TimeInForce.GoodTillTime)
+                return DateTimeConverter.ConvertToMilliseconds(expireTime ?? DateTime.UtcNow.AddDays(28)).Value;
+
+            if (orderType == OrderType.TakeProfit || orderType == OrderType.StopLoss)
+                return -1;
+
+            return 0;
+        }
+
+        private (long baseQuantity, int price, int triggerPrice) GetOrderParameters(decimal price, decimal quantity, decimal? triggerPrice, LighterSymbol symbol)
+        {
+            var actPrice = price <= 0 ? -1 : (int)(price * ((decimal)Math.Pow(10, symbol.SupportedPriceDecimals)));
+            var actTriggerPrice = (int?)(triggerPrice * ((decimal)Math.Pow(10, symbol.SupportedPriceDecimals)));
+            var actQuantity = (long)(quantity * ((decimal)Math.Pow(10, symbol.SupportedQuantityDecimals)));
+            return (actQuantity, actPrice, actTriggerPrice ?? 0);
         }
 
         /// <inheritdoc />
@@ -125,11 +145,9 @@ namespace Lighter.Net.Clients.ExchangeApi
                 nonce = nonceResult.Data;
             }
 
-            var actPrice = (int)(price * ((decimal)Math.Pow(10, symbolInfo.Data.SupportedPriceDecimals)));
-            var actTriggerPrice = (int?)(triggerPrice * ((decimal)Math.Pow(10, symbolInfo.Data.SupportedPriceDecimals)));
-            var actQuantity = (long)(quantity * ((decimal)Math.Pow(10, symbolInfo.Data.SupportedQuantityDecimals)));
             var actClientIndex = clientOrderIndex ?? ExchangeHelpers.RandomLong(9);
-            DateTime? actExpiry = timeInForce == TimeInForce.GoodTillTime ? (orderExpiry ?? DateTime.UtcNow.AddDays(28)) : null;
+            var (actQuantity, actPrice, actTriggerPrice) = GetOrderParameters(price, quantity, triggerPrice, symbolInfo.Data);
+            long actExpiry = GetExpiry(orderExpiry, timeInForce, orderType);
 
             int integratorFeePercentage = 0;
             long integratorFeeAccountIndex = 0;
@@ -150,8 +168,8 @@ namespace Lighter.Net.Clients.ExchangeApi
                 (int)orderType,
                 (int)timeInForce,
                 reduceOnly == true ? 1 : 0,
-                actTriggerPrice ?? 0,
-                DateTimeConverter.ConvertToMilliseconds(actExpiry) ?? 0,
+                actTriggerPrice,
+                actExpiry,
                 integratorFeeAccountIndex,
                 integratorFeePercentage,
                 integratorFeePercentage,
@@ -209,11 +227,9 @@ namespace Lighter.Net.Clients.ExchangeApi
                 if (!symbolInfo.Success)
                     return QueryResult.Fail<LighterSocketTransactionsResult>(_baseClient.Exchange, symbolInfo.Error!);
 
-                var actPrice = (int)(order.Price * ((decimal)Math.Pow(10, symbolInfo.Data.SupportedPriceDecimals)));
-                var actTriggerPrice = (int?)(order.TriggerPrice * ((decimal)Math.Pow(10, symbolInfo.Data.SupportedPriceDecimals)));
-                var actQuantity = (long)(order.Quantity * ((decimal)Math.Pow(10, symbolInfo.Data.SupportedQuantityDecimals)));
                 var actClientIndex = order.ClientOrderIndex ?? ExchangeHelpers.RandomLong(9);
-                DateTime? actExpiry = order.TimeInForce == TimeInForce.GoodTillTime ? (order.ExpireTime ?? DateTime.UtcNow.AddDays(28)) : null;
+                var (actQuantity, actPrice, actTriggerPrice) = GetOrderParameters(order.Price, order.Quantity, order.TriggerPrice, symbolInfo.Data);
+                long actExpiry = GetExpiry(order.ExpireTime, order.TimeInForce, order.OrderType);
 
                 int integratorFeePercentage = 0;
                 long integratorFeeAccountIndex = 0;
@@ -234,8 +250,8 @@ namespace Lighter.Net.Clients.ExchangeApi
                     (int)order.OrderType,
                     (int)order.TimeInForce,
                     order.ReduceOnly == true ? 1 : 0,
-                    actTriggerPrice ?? 0,
-                    DateTimeConverter.ConvertToMilliseconds(actExpiry) ?? 0,
+                    actTriggerPrice,
+                    actExpiry,
                     integratorFeeAccountIndex,
                     integratorFeePercentage,
                     integratorFeePercentage,
@@ -260,6 +276,95 @@ namespace Lighter.Net.Clients.ExchangeApi
             }, false);
 #pragma warning restore IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
 #pragma warning restore IL2026 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
+            return await _baseClient.QueryAsync(query, ct).ConfigureAwait(false);
+        }
+
+        #endregion
+
+        #region Place Grouped Orders
+
+        /// <inheritdoc />
+        public async Task<QueryResult<LighterSocketTransactionResult>> PlaceGroupedOrdersAsync(
+            OrderGrouping grouping,
+            IEnumerable<LighterOrderRequest> orders,
+            SelfTradeBehavior? stpMode = null,
+            SelfTradeEquality? stpEquality = null,
+            long? nonce = null,
+            CancellationToken ct = default)
+        {
+            if (!_baseClient.Authenticated)
+                return QueryResult.Fail<LighterSocketTransactionResult>(_baseClient.Exchange, new NoApiCredentialsError());
+
+            await LighterUtils.CheckBuilderFeeAsync(_restClient ??= new LighterRestClient(opts =>
+            {
+                opts.ApiCredentials = _baseClient.ApiCredentials;
+                opts.Environment = _baseClient.ClientOptions.Environment;
+                opts.Proxy = _baseClient.ClientOptions.Proxy;
+            })).ConfigureAwait(false);
+
+            if (nonce == null)
+            {
+                var nonceResult = await _baseClient.GetNoncesAsync(orders.Count(), ct).ConfigureAwait(false);
+                if (!nonceResult.Success)
+                    return QueryResult.Fail<LighterSocketTransactionResult>(_baseClient.Exchange, nonceResult.Error!);
+
+                nonce = nonceResult.Data;
+            }
+
+            int integratorFeePercentage = 0;
+            long integratorFeeAccountIndex = 0;
+            if (_baseClient.ClientOptions.IntegratorFeePercentage > 0
+                && _baseClient.ClientOptions.IntegratorAccountIndex != null
+                && LighterUtils.IntegratorFeeUsable(_baseClient.ApiCredentials!))
+            {
+                integratorFeeAccountIndex = _baseClient.ClientOptions.IntegratorAccountIndex.Value;
+                integratorFeePercentage = (int)(_baseClient.ClientOptions.IntegratorFeePercentage.Value * 10000);
+            }
+
+            var symbolInfo = await _baseClient.GetSymbolInfoAsync(orders.First().Symbol).ConfigureAwait(false);
+            if (!symbolInfo.Success)
+                return QueryResult.Fail<LighterSocketTransactionResult>(_baseClient.Exchange, symbolInfo.Error!);
+
+            var ordersReq = orders.Select(x =>
+            {
+                var (actQuantity, actPrice, actTriggerPrice) = GetOrderParameters(x.Price, x.Quantity, x.TriggerPrice, symbolInfo.Data);
+                var actClientIndex = x.ClientOrderIndex ?? ExchangeHelpers.RandomLong(9);
+                long actExpiry = GetExpiry(x.ExpireTime, x.TimeInForce, x.OrderType);
+                return new Utils.LighterSigner.CreateOrderTxReq
+                {
+                    BaseAmount = actQuantity,
+                    ClientOrderIndex = actClientIndex,
+                    IsAsk = (byte)x.Side,
+                    Type = (byte)x.OrderType,
+                    TimeInForce = (byte)x.TimeInForce,
+                    MarketIndex = symbolInfo.Data.MarketId,
+                    OrderExpiry = actExpiry,
+                    Price = actPrice,
+                    ReduceOnly = x.ReduceOnly == true ? (byte)1 : (byte)0,
+                    TriggerPrice = actTriggerPrice
+                };
+            }).ToArray();
+            var signedTx = LighterUtils.GetSigner(_baseClient.ClientOptions.LibraryPath, _baseClient.BaseAddress, _baseClient.ApiCredentials!)
+                .SignCreateGroupedOrders(
+                    (byte)grouping,
+                    ordersReq,
+                    integratorFeeAccountIndex,
+                    integratorFeePercentage,
+                    integratorFeePercentage,
+                    (byte)(stpMode == null ? 0 : (int)stpMode),
+                    (byte)(stpEquality == null ? 0 : (int)stpEquality),
+                    0x1,
+                    nonce.Value,
+                    _baseClient.ApiCredentials!.Credential!.ApiKeyIndex,
+                    _baseClient.ApiCredentials!.Credential!.AccountIndex);
+
+
+
+            var query = new LighterRequestQuery<LighterSocketTransactionResult, LighterTxRequest>(_baseClient, "jsonapi/sendtx", new LighterTxRequest
+            {
+                TransactionType = signedTx.TxType,
+                TransactionInfo = signedTx.TxInfo
+            }, false);
             return await _baseClient.QueryAsync(query, ct).ConfigureAwait(false);
         }
 

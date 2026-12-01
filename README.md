@@ -74,21 +74,90 @@ if (!tickerResult.Success)
 var lastPrice = tickerResult.Data.SpotSymbols[0].LastPrice;
 ```
 
-*Place order:*
+*Placing orders:*
 ```csharp
 var restClient = new LighterRestClient(opts => {
     opts.ApiCredentials = new LighterCredentials(EthKey.FromPrivateKey("KEY"), 123, 5, "APISECRET");
 });
 
-// Place Limit order to go 0.1 long for ETH at 2000
-var orderResult = await restClient.ExchangeApi.Trading.PlaceOrderAsync(
+// Note that a success result means the transaction was accepted, not that it succeeded
+
+// Market buy
+var marketBuyTx = await lighterRestClient.ExchangeApi.Trading.PlaceOrderAsync(
+    "ETH",
+    OrderSide.Buy,
+    OrderType.Market,
+    0.01m,
+    0,
+    TimeInForce.ImmediateOrCancel);
+
+// Limit buy
+var limitBuyTx = await lighterRestClient.ExchangeApi.Trading.PlaceOrderAsync(
     "ETH",
     OrderSide.Buy,
     OrderType.Limit,
-    0.1m,
-    2000m,
-    timeInForce: TimeInForce.GoodTillTime
-    );
+    0.01m,
+    1690,
+    TimeInForce.GoodTillTime);
+
+// Stop loss
+var stopLossTx = await lighterRestClient.ExchangeApi.Trading.PlaceOrderAsync(
+    "ETH",
+    OrderSide.Sell,
+    OrderType.StopLoss,
+    0,
+    0,
+    TimeInForce.ImmediateOrCancel,
+    reduceOnly: true,
+    triggerPrice: 1500m);
+
+// Take profit
+var takeProfitTx = await lighterRestClient.ExchangeApi.Trading.PlaceOrderAsync(
+    "ETH",
+    OrderSide.Sell,
+    OrderType.TakeProfit,
+    0,
+    0,
+    TimeInForce.ImmediateOrCancel,
+    reduceOnly: true,
+    triggerPrice: 2000m);
+
+// Limit order with stop loss and take profit
+var groupedTx = await lighterRestClient.ExchangeApi.Trading.PlaceGroupedOrdersAsync(
+    OrderGrouping.Otoco,
+    [
+        new LighterOrderRequest
+        {
+            Symbol = "ETH",
+            Side = OrderSide.Buy,
+            OrderType = OrderType.Limit,
+            Price = 1710m,
+            Quantity = 0.001m,
+            TimeInForce = TimeInForce.ImmediateOrCancel
+        },
+        new LighterOrderRequest
+        {
+            Symbol = "ETH",
+            Side = OrderSide.Sell,
+            OrderType = OrderType.TakeProfit,
+            TriggerPrice = 1715m,
+            Price = 0,
+            Quantity = 0,
+            ReduceOnly = true,
+            TimeInForce = TimeInForce.ImmediateOrCancel
+        },
+        new LighterOrderRequest
+        {
+            Symbol = "ETH",
+            Side = OrderSide.Sell,
+            OrderType = OrderType.StopLoss,
+            TriggerPrice = 1700m,
+            Price = 0,
+            Quantity = 0,
+            ReduceOnly = true,
+            TimeInForce = TimeInForce.ImmediateOrCancel
+        }
+    ]);
 ```
 
 *WebSocket subscription:* 
