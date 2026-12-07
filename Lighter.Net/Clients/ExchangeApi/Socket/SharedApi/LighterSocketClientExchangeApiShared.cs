@@ -51,7 +51,8 @@ namespace Lighter.Net.Clients.ExchangeApi
                 PlaceSpotOrderOptions,
                 CancelSpotOrderOptions,
                 PlaceFuturesOrderOptions,
-                CancelFuturesOrderOptions
+                CancelFuturesOrderOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 

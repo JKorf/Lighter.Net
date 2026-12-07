@@ -1,5 +1,6 @@
 using CryptoExchange.Net;
 using CryptoExchange.Net.Interfaces;
+using CryptoExchange.Net.OrderBook.V2.Interfaces;
 using CryptoExchange.Net.SharedApis;
 using Lighter.Net;
 using Lighter.Net.Clients;
@@ -73,6 +74,7 @@ namespace Microsoft.Extensions.DependencyInjection
             }).SetHandlerLifetime(Timeout.InfiniteTimeSpan);
             services.Add(new ServiceDescriptor(typeof(ILighterSocketClient), x => { return new LighterSocketClient(x.GetRequiredService<IOptions<LighterSocketOptions>>(), x.GetRequiredService<ILoggerFactory>()); }, socketClientLifeTime ?? ServiceLifetime.Singleton));
 
+            services.AddTransient<IClientOrderBookFactory, LighterClientOrderBookFactory>();
             services.AddTransient<ILighterOrderBookFactory, LighterOrderBookFactory>();
             services.AddTransient<ITrackerFactory, LighterTrackerFactory>();
             services.AddTransient<ILighterTrackerFactory, LighterTrackerFactory>();

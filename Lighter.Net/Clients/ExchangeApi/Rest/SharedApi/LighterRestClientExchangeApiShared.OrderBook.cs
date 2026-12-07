@@ -33,7 +33,7 @@ namespace Lighter.Net.Clients.ExchangeApi
 
             var result = await _api.ExchangeData.GetOrderBookAsync(
                 request.Symbol!.GetSymbol(FormatSymbol),
-                limit: request.Limit ?? 50,
+                limit: request.Limit ?? 250,
                 ct: ct).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<SharedOrderBook>(result);

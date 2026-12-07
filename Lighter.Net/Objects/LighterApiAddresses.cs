@@ -28,7 +28,7 @@ namespace Lighter.Net.Objects
         public static LighterApiAddresses Test = new LighterApiAddresses
         {
             RestClientAddress = "https://api.testnet.lighter.xyz",
-            SocketClientAddress = "wss://api.testnet.lighter.xyz/stream"
+            SocketClientAddress = "wss://api.testnet.lighter.xyz"
         };
     }
 }
