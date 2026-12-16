@@ -22,7 +22,7 @@ namespace Lighter.Net.Clients.ExchangeApi
     internal partial class LighterRestClientExchangeApi : RestApiClient<LighterEnvironment, LighterAuthenticationProvider, LighterCredentials>, ILighterRestClientExchangeApi
     {
         #region fields 
-        private readonly LighterRestClientExchangeSharedApi _sharedApi;
+        private readonly Lazy<LighterRestClientExchangeSharedApi> _sharedApi;
 
         protected override ErrorMapping ErrorMapping => LighterErrors.Errors;
 
@@ -57,7 +57,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             ExchangeData = new LighterRestClientExchangeApiExchangeData(_logger, this);
             Trading = new LighterRestClientExchangeApiTrading(_logger, this);
 
-            _sharedApi = new LighterRestClientExchangeSharedApi(this);
+            _sharedApi = new(() => new LighterRestClientExchangeSharedApi(this));
         }
         #endregion
 
@@ -133,8 +133,8 @@ namespace Lighter.Net.Clients.ExchangeApi
         }
 
         /// <inheritdoc />
-        public ILighterRestClientExchangeApiShared SharedClient => _sharedApi;
+        public ILighterRestClientExchangeApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public ILighterRestClientExchangeSharedApi SharedApi => _sharedApi;
+        public ILighterRestClientExchangeSharedApi SharedApi => _sharedApi.Value;
     }
 }

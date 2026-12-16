@@ -29,7 +29,7 @@ namespace Lighter.Net.Clients.ExchangeApi
     internal partial class LighterSocketClientExchangeApi : SocketApiClient<LighterEnvironment, LighterAuthenticationProvider, LighterCredentials>, ILighterSocketClientExchangeApi
     {
         #region fields
-        private readonly LighterSocketClientExchangeSharedApi _sharedApi;
+        private readonly Lazy<LighterSocketClientExchangeSharedApi> _sharedApi;
 
         protected override ErrorMapping ErrorMapping => LighterErrors.Errors;
         #endregion
@@ -55,7 +55,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             ExchangeData = new LighterSocketClientExchangeApiExchangeData(_logger, this);
             Trading = new LighterSocketClientExchangeApiTrading(_logger, this);
 
-            _sharedApi = new LighterSocketClientExchangeSharedApi(this);
+            _sharedApi = new(() => new LighterSocketClientExchangeSharedApi(this));
 
             RateLimiter = LighterExchange.RateLimiter.LighterSocket;
             MaxIndividualSubscriptionsPerConnection = 500;
@@ -90,9 +90,9 @@ namespace Lighter.Net.Clients.ExchangeApi
             => new LighterAuthenticationProvider(credentials);
 
         /// <inheritdoc />
-        public ILighterSocketClientExchangeApiShared SharedClient => _sharedApi;
+        public ILighterSocketClientExchangeApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public ILighterSocketClientExchangeSharedApi SharedApi => _sharedApi;
+        public ILighterSocketClientExchangeSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverDate = null)
