@@ -635,7 +635,7 @@ namespace Lighter.Net.Utils
                 }
             }
 
-            public T GetFunction<T>(string name) where T : class
+            public T GetFunction<T>(string name) where T : Delegate
             {
                 IntPtr sym = RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
                     ? WinGetProcAddress(_handle, name)
@@ -644,10 +644,8 @@ namespace Lighter.Net.Utils
                 if (sym == IntPtr.Zero)
                     throw new EntryPointNotFoundException($"Function '{name}' not found in native library.");
 
-#pragma warning disable IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
-                return Marshal.GetDelegateForFunctionPointer(sym, typeof(T)) as T
+                return Marshal.GetDelegateForFunctionPointer<T>(sym)
                        ?? throw new InvalidOperationException($"Failed to create delegate for '{name}'.");
-#pragma warning restore IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
             }
 
             public void Dispose()

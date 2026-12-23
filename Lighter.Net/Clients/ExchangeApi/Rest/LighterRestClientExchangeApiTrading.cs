@@ -203,12 +203,8 @@ namespace Lighter.Net.Clients.ExchangeApi
             }
 
             var body = new Parameters(LighterExchange._parameterSerializationSettings);
-#pragma warning disable IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
-#pragma warning disable IL2026 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
-            body.Add("tx_types", JsonSerializer.Serialize(txTypes.ToArray(), LighterExchange._serializerContext));
-            body.Add("tx_infos", JsonSerializer.Serialize(txInfos.ToArray(), LighterExchange._serializerContext));
-#pragma warning restore IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
-#pragma warning restore IL2026 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
+            body.Add("tx_types", JsonSerializer.Serialize(txTypes.ToArray(), LighterExchange._serializerContext.GetTypeInfo(typeof(int[]))));
+            body.Add("tx_infos", JsonSerializer.Serialize(txInfos.ToArray(), LighterExchange._serializerContext.GetTypeInfo(typeof(string[]))));
             var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "/api/v1/sendTxBatch", LighterExchange.RateLimiter.LighterRest, 6, false);
             return await _baseClient.SendAsync<LighterTransactionsResult>(request, body, ct).ConfigureAwait(false);
         }

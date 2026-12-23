@@ -268,15 +268,11 @@ namespace Lighter.Net.Clients.ExchangeApi
                 nonce += 1;
             }
 
-#pragma warning disable IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
-#pragma warning disable IL2026 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
             var query = new LighterRequestQuery<LighterSocketTransactionsResult, LighterBatchTxRequest>(_baseClient, "jsonapi/sendtx", new LighterBatchTxRequest
             {
-                TransactionTypes = JsonSerializer.Serialize(txTypes.ToArray(), LighterExchange._serializerContext),
-                TransactionInfos = JsonSerializer.Serialize(txInfos.ToArray(), LighterExchange._serializerContext)
+                TransactionTypes = JsonSerializer.Serialize(txTypes.ToArray(), LighterExchange._serializerContext.GetTypeInfo(typeof(int[]))),
+                TransactionInfos = JsonSerializer.Serialize(txInfos.ToArray(), LighterExchange._serializerContext.GetTypeInfo(typeof(string[])))
             }, false);
-#pragma warning restore IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
-#pragma warning restore IL2026 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
             return await _baseClient.QueryAsync(query, ct).ConfigureAwait(false);
         }
 
