@@ -39,7 +39,7 @@ namespace Lighter.Net.Clients.ExchangeApi
 
                     handler(update.ToType(futuresOrders.Select(x =>
                         new SharedFuturesOrderUpdate(
-                            ExchangeSymbolCache.ParseSymbol(_topicSpotId, _api.EnvironmentName, null, LighterUtils.GetSymbolName(_api.EnvironmentName, x.MarketIndex)),
+                            ExchangeSymbolCache.ParseSymbol(_topicFuturesId, _api.EnvironmentName, null, LighterUtils.GetSymbolName(_api.EnvironmentName, x.MarketIndex)),
                             LighterUtils.GetSymbolName(_api.EnvironmentName, x.MarketIndex) ?? string.Empty,
                             x.OrderIndex.ToString(),
                             ParseOrderType(x.OrderType),
