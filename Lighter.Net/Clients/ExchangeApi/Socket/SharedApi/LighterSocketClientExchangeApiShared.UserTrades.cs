@@ -28,15 +28,15 @@ namespace Lighter.Net.Clients.ExchangeApi
                     if (request.TradingMode == null)
                         trades = update.Data.Trades.SelectMany(x => x.Value).ToList();
                     else if(request.TradingMode == TradingMode.Spot)
-                        trades = update.Data.Trades.SelectMany(x => x.Value).Where(x => x.MarketId >= 2048).ToList();
+                        trades = update.Data.Trades.SelectMany(x => x.Value).Where(x => x.MarketKind == "spot").ToList();
                     else
-                        trades = update.Data.Trades.SelectMany(x => x.Value).Where(x => x.MarketId < 2048).ToList();
+                        trades = update.Data.Trades.SelectMany(x => x.Value).Where(x => x.MarketKind == "perps").ToList();
 
                     if (trades.Count == 0)
                         return;
 
                     handler(update.ToType<SharedUserTrade[]>(trades.Select(x => new SharedUserTrade(
-                            ExchangeSymbolCache.ParseSymbol(x.MarketId >= 2048 ? _topicSpotId : _topicFuturesId, _api.EnvironmentName, null, LighterUtils.GetSymbolName(_api.EnvironmentName, x.MarketId)),
+                            ExchangeSymbolCache.ParseSymbol(x.MarketKind == "spot" ? _topicSpotId : _topicFuturesId, _api.EnvironmentName, null, LighterUtils.GetSymbolName(_api.EnvironmentName, x.MarketId)),
                             LighterUtils.GetSymbolName(_api.EnvironmentName, x.MarketId) ?? string.Empty,
                             (x.BidAccountId == _api.ApiCredentials!.Credential!.AccountIndex ? x.BidId : x.AskId).ToString(),
                             x.TradeId.ToString(),

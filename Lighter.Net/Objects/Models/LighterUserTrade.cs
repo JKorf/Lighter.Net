@@ -211,5 +211,10 @@ public record LighterUserTrade
     /// </summary>
     [JsonPropertyName("maker_allocated_margin_usdc_after")]
     public decimal? MakerAllocatedMarginUsdcAfter { get; set; }
+    /// <summary>
+    /// ["<c>market_kind</c>"] Market kind
+    /// </summary>
+    [JsonPropertyName("market_kind")]
+    public string MarketKind { get; set; } = string.Empty;
 }
 

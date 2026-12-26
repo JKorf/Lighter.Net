@@ -160,7 +160,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             if (!orders.Success)
                 return HttpResult.Fail<SharedSpotOrder[]>(orders);
 
-            var spotOrders = orders.Data.Orders.Where(x => x.MarketIndex >= 2048);
+            var spotOrders = orders.Data.Orders.Where(x => x.MarketKind == "spot");
             return HttpResult.Ok(orders, spotOrders.Select(x => new SharedSpotOrder(
                 ExchangeSymbolCache.ParseSymbol(_topicSpotId, _api.EnvironmentName, null, LighterUtils.GetSymbolName(_api.EnvironmentName, x.MarketIndex)),
                 LighterUtils.GetSymbolName(_api.EnvironmentName, x.MarketIndex) ?? string.Empty,
@@ -219,7 +219,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             if (!orders.Success)
                 return HttpResult.Fail<SharedSpotOrder[]>(orders);
 
-            var spotOrders = orders.Data.Orders.Where(x => x.MarketIndex >= 2048);
+            var spotOrders = orders.Data.Orders.Where(x => x.MarketKind == "spot");
             var nextPageRequest = Pagination.GetNextPageRequest(
                    () => orders.Data.NextCursor == null ? null : Pagination.NextPageFromCursor(orders.Data.NextCursor),
                    orders.Data.Orders.Length,
@@ -331,7 +331,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             if (!result.Success)
                 return HttpResult.Fail<SharedUserTrade[]>(result);
 
-            var spotTrades = result.Data.Trades.Where(x => x.MarketId >= 2048);
+            var spotTrades = result.Data.Trades.Where(x => x.MarketKind == "spot");
             var nextPageRequest = Pagination.GetNextPageRequest(
                 () => result.Data.NextCursor == null ? null : Pagination.NextPageFromCursor(result.Data.NextCursor),
                 result.Data!.Trades.Length,

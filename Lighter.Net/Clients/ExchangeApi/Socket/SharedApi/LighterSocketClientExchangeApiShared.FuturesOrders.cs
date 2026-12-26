@@ -33,7 +33,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             var result = await _api.Trading.SubscribeToOrderUpdatesAsync(null,
                 update =>
                 {
-                    var futuresOrders = update.Data.Orders.SelectMany(x => x.Value).Where(x => x.MarketIndex < 2048).ToList();
+                    var futuresOrders = update.Data.Orders.SelectMany(x => x.Value).Where(x => x.MarketKind == "perps").ToList();
                     if (futuresOrders.Count == 0)
                         return;
 
