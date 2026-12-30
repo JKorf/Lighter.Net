@@ -216,5 +216,10 @@ public record LighterOrder
     /// </summary>
     [JsonPropertyName("order_flags")]
     public long? OrderFlags { get; set; }
+    /// <summary>
+    /// ["<c>market_kind</c>"] Market kind
+    /// </summary>
+    [JsonPropertyName("market_kind")]
+    public string MarketKind { get; set; } = string.Empty;
 }
 

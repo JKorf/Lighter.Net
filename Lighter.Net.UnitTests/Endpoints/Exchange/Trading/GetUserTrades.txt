@@ -49,7 +49,8 @@ UriParams: {}
       "taker_allocated_margin_usdc_before": "1100000000000000",
       "taker_allocated_margin_usdc_after": "150000000000000",
       "maker_allocated_margin_usdc_before": "210000000000000",
-      "maker_allocated_margin_usdc_after": "250000000000000"
+      "maker_allocated_margin_usdc_after": "250000000000000",
+      "market_kind": "perps"
     }
   ]
 }

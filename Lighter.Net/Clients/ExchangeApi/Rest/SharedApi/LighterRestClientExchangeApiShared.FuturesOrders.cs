@@ -165,7 +165,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             if (!orders.Success)
                 return HttpResult.Fail<SharedFuturesOrder[]>(orders);
 
-            var futuresOrders = orders.Data.Orders.Where(x => x.MarketIndex < 2048);
+            var futuresOrders = orders.Data.Orders.Where(x => x.MarketKind == "perps");
             return HttpResult.Ok(orders, futuresOrders.Select(x => new SharedFuturesOrder(
                 ExchangeSymbolCache.ParseSymbol(_topicFuturesId, _api.EnvironmentName, null, LighterUtils.GetSymbolName(_api.EnvironmentName, x.MarketIndex)),
                 LighterUtils.GetSymbolName(_api.EnvironmentName, x.MarketIndex) ?? string.Empty,
@@ -219,7 +219,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             if (!orders.Success)
                 return HttpResult.Fail<SharedFuturesOrder[]>(orders);
 
-            var futuresOrders = orders.Data.Orders.Where(x => x.MarketIndex < 2048);
+            var futuresOrders = orders.Data.Orders.Where(x => x.MarketKind == "perps");
             var nextPageRequest = Pagination.GetNextPageRequest(
                    () => orders.Data.NextCursor == null ? null : Pagination.NextPageFromCursor(orders.Data.NextCursor),
                    orders.Data.Orders.Length,
@@ -331,7 +331,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             if (!result.Success)
                 return HttpResult.Fail<SharedUserTrade[]>(result);
 
-            var futuresTrades = result.Data.Trades.Where(x => x.MarketId < 2048);
+            var futuresTrades = result.Data.Trades.Where(x => x.MarketKind == "perps");
             var nextPageRequest = Pagination.GetNextPageRequest(
                 () => result.Data.NextCursor == null ? null : Pagination.NextPageFromCursor(result.Data.NextCursor),
                 result.Data!.Trades.Length,

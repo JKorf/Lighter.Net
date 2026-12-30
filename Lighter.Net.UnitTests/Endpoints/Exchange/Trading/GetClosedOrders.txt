@@ -45,7 +45,8 @@ UriParams: {}
       "integrator_fee_collector_index": "0",
       "integrator_maker_fee": "0",
       "integrator_taker_fee": "0",
-      "order_flags": "1"
+      "order_flags": "1",
+      "market_kind": "perps"
     }
   ]
 }
