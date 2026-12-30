@@ -96,7 +96,7 @@ namespace Lighter.Net.Clients.ExchangeApi
             {
                 var result = await _api.ExchangeData.SubscribeToFuturesTickerUpdatesAsync(symbol, update => handler(update.ToType(
                     new SharedSpotTicker(
-                        ExchangeSymbolCache.ParseSymbol(_topicSpotId, _api.EnvironmentName, null, update.Data.Ticker.Symbol),
+                        ExchangeSymbolCache.ParseSymbol(_topicFuturesId, _api.EnvironmentName, null, update.Data.Ticker.Symbol),
                         update.Data.Ticker.Symbol,
                         update.Data.Ticker.LastPrice,
                         update.Data.Ticker.HighPrice,
