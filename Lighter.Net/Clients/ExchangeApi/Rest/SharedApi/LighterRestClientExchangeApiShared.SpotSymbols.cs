@@ -33,7 +33,8 @@ namespace Lighter.Net.Clients.ExchangeApi
                 return HttpResult.Fail<SharedSpotSymbol[]>(Exchange, validationError);
 
             var assetTask = _api.ExchangeData.GetAssetsAsync();
-            var symbolTask = _api.ExchangeData.GetSymbolsAsync(symbolType: SymbolTypeFilter.Spot, ct: ct);
+            // Get all symbols, the futures orders use the same symbol cache
+            var symbolTask = _api.ExchangeData.GetSymbolsAsync(ct: ct);
             await Task.WhenAll(assetTask, symbolTask).ConfigureAwait(false);
             var assetsResult = assetTask.Result;
             var symbolsResult = symbolTask.Result;
@@ -43,6 +44,7 @@ namespace Lighter.Net.Clients.ExchangeApi
                 return HttpResult.Fail<SharedSpotSymbol[]>(symbolsResult);
 
             var data = symbolsResult.Data
+               .Where(x => x.MarketType == SymbolType.Spot)
                .Select(x => ParseSpotSymbol(x, assetsResult.Data)!)
                .Where(x => x != null)
                .ToArray();

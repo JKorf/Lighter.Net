@@ -30,7 +30,8 @@ namespace Lighter.Net.Clients.ExchangeApi
             if (validationError != null)
                 return HttpResult.Fail<SharedFuturesSymbol[]>(Exchange, validationError);
 
-            var symbolsTask = _api.ExchangeData.GetSymbolsAsync(symbolType: SymbolTypeFilter.Perp, ct: ct);
+            // Get all symbols, the spot orders use the same symbol cache
+            var symbolsTask = _api.ExchangeData.GetSymbolsAsync(ct: ct);
             var tokensTask = _api.ExchangeData.GetTokensAsync(ct: ct);
             await Task.WhenAll(symbolsTask, tokensTask).ConfigureAwait(false);
             var resultSymbols = symbolsTask.Result;
@@ -42,13 +43,11 @@ namespace Lighter.Net.Clients.ExchangeApi
 
             var resultData =
                 resultSymbols.Data!
+                .Where(x => x.MarketType == SymbolType.Perp)
                 .Select(x => ParseFuturesSymbol(x, resultTokens.Data))
                 .ToArray();
 
-            // Register both LIT/USDC and LIT as symbol names
-            var symbolRegistrations = resultData
-                .Concat(resultSymbols.Data.Select(x => new SharedFuturesSymbol(TradingMode.PerpetualLinear, x.Symbol, "USDC", x.Symbol, true)))
-                .ToList();
+            var symbolRegistrations = resultData.ToList();
 
             var x = symbolRegistrations.GroupBy(x => x.Name);
             foreach (var y in x.Where(x => x.Count() > 1))
@@ -62,7 +61,7 @@ namespace Lighter.Net.Clients.ExchangeApi
 
         private SharedFuturesSymbol ParseFuturesSymbol(LighterSymbol s, LighterToken[] tokens)
         {
-            var result = new SharedFuturesSymbol(TradingMode.PerpetualLinear, s.Symbol, "USDC", $"{s.Symbol}/USDC", s.Status == SymbolStatus.Active)
+            var result = new SharedFuturesSymbol(TradingMode.PerpetualLinear, s.Symbol, "USDC", s.Symbol, s.Status == SymbolStatus.Active)
             {
                 MinTradeQuantity = s.MinBaseQuantity,
                 MinNotionalValue = s.MinQuoteQuantity,
